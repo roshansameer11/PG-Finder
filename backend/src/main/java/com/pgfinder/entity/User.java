@@ -27,6 +27,13 @@ public class User {
     @Column(nullable = false)
     private String password;
 
+    // User role: USER, OWNER, ADMIN
+    @Column(nullable = false)
+    private String role = "USER";
+
+    // Owner approval status: PENDING, APPROVED, REJECTED
+    private String ownerStatus;
+
     // Default constructor
     public User() {
     }
@@ -71,5 +78,21 @@ public class User {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public String getOwnerStatus() {
+        return ownerStatus;
+    }
+
+    public void setOwnerStatus(String ownerStatus) {
+        this.ownerStatus = ownerStatus;
     }
 }

@@ -11,15 +11,18 @@ import com.pgfinder.dto.LoginResponse;
 import com.pgfinder.dto.RegisterResponse;
 import com.pgfinder.entity.User;
 import com.pgfinder.service.UserService;
+import com.pgfinder.security.JwtService;
 
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
 
     private final UserService userService;
+    private final JwtService jwtService;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, JwtService jwtService) {
         this.userService = userService;
+        this.jwtService = jwtService;
     }
 
     // User Registration
@@ -39,15 +42,22 @@ public class UserController {
     @PostMapping("/login")
     public LoginResponse loginUser(@RequestBody LoginRequest request) {
 
+        // Verify user credentials
         User user = userService.loginUser(
                 request.getEmail(),
                 request.getPassword()
         );
 
+        // Generate JWT token after successful login
+        String token = jwtService.generateToken(user.getEmail());
+
         return new LoginResponse(
                 "Login successful!",
                 user.getName(),
-                user.getEmail()
+                user.getEmail(),
+                user.getRole(),
+                user.getOwnerStatus(),
+                token
         );
     }
 }
