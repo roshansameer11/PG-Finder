@@ -4,17 +4,18 @@ package com.pgfinder.service;
 import java.math.BigDecimal;
 import java.util.List;
 
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
 import com.pgfinder.dto.PGResponse;
 import com.pgfinder.entity.PG;
 import com.pgfinder.entity.PGImage;
 import com.pgfinder.entity.User;
+import com.pgfinder.exception.BadRequestException;
 import com.pgfinder.exception.ResourceNotFoundException;
 import com.pgfinder.repository.PGImageRepository;
 import com.pgfinder.repository.PGRepository;
 import com.pgfinder.repository.UserRepository;
-import com.pgfinder.exception.ResourceNotFoundException;
 
 @Service
 public class PGService {
@@ -43,7 +44,8 @@ public class PGService {
 
     public List<PG> getOwnerPGs(String ownerEmail) {
         User owner = userRepository.findByEmail(ownerEmail)
-                .orElseThrow(() -> new RuntimeException("Owner not found"));
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Owner not found"));
 
         return pgRepository.findByOwnerId(owner.getId());
     }
@@ -51,7 +53,6 @@ public class PGService {
     public List<PG> getPendingPGs() {
         return pgRepository.findByApprovalStatus("PENDING");
     }
-
 
     // Admin: View all PG listings regardless of approval status
     public List<PGResponse> getAllPGsForAdmin() {
@@ -70,7 +71,6 @@ public class PGService {
         PG pg = getPGById(pgId);
         pgRepository.delete(pg);
     }
-
 
     public PG approvePG(Long pgId) {
         PG pg = getPGById(pgId);
@@ -110,7 +110,7 @@ public class PGService {
 
         if (minRent != null && maxRent != null
                 && minRent.compareTo(maxRent) > 0) {
-            throw new RuntimeException(
+            throw new BadRequestException(
                     "Minimum rent cannot be greater than maximum rent");
         }
 
@@ -146,7 +146,7 @@ public class PGService {
         PG pg = pgRepository
                 .findByIdAndApprovalStatus(pgId, "APPROVED")
                 .orElseThrow(() ->
-                        new RuntimeException(
+                        new ResourceNotFoundException(
                                 "Approved PG listing not found"));
 
         return convertToResponse(List.of(pg)).get(0);
@@ -208,19 +208,20 @@ public class PGService {
     }
 
     private PG getPGById(Long pgId) {
-    return pgRepository.findById(pgId)
-            .orElseThrow(() ->
-                    new ResourceNotFoundException("PG listing not found"));
-}
+        return pgRepository.findById(pgId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "PG listing not found"));
+    }
 
     private User getApprovedOwner(String ownerEmail) {
         User owner = userRepository.findByEmail(ownerEmail)
                 .orElseThrow(() ->
-                        new RuntimeException("Owner not found"));
+                        new ResourceNotFoundException("Owner not found"));
 
         if (!"OWNER".equals(owner.getRole())
                 || !"APPROVED".equals(owner.getOwnerStatus())) {
-            throw new RuntimeException(
+            throw new AccessDeniedException(
                     "Only approved owners can manage PG listings");
         }
 
@@ -229,7 +230,7 @@ public class PGService {
 
     private void checkOwnership(PG pg, String ownerEmail) {
         if (!pg.getOwner().getEmail().equals(ownerEmail)) {
-            throw new RuntimeException(
+            throw new AccessDeniedException(
                     "You are not authorized to manage this PG");
         }
     }
