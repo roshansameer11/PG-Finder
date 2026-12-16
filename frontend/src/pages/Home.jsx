@@ -1,7 +1,8 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import PGCard from "../components/PGCard";
 import "./Home.css";
+import apiRequest from "../services/api";
 
 function Home() {
 
@@ -9,25 +10,20 @@ function Home() {
   const [maxRent, setMaxRent] = useState("");
   const [searchMessage, setSearchMessage] = useState("");
   const [filteredPGs, setFilteredPGs] = useState([]);
+  const [pgList, setPgList] = useState([]);
 
-  // PG details stored in an array
-  const pgList = [
-    {
-      id: 1,
-      name: "Sunrise Boys PG",
-      location: "KPHB Phase 1",
-      rent: 8500,
-      roomType: "Double Sharing"
-    },
-    {
-      id: 2,
-      name: "Sunrise Premium Boys PG",
-      location: "KPHB Phase 2",
-      rent: 9500,
-      roomType: "Triple Sharing"
-    }
-  ];
-
+  // Fetch approved PG listings from Spring Boot
+  useEffect(() => {
+  apiRequest("/api/pgs")
+    .then((data) => {
+      setPgList(data);
+      console.log("PG listings loaded:", data);
+    })
+    .catch((error) => {
+      console.error("Error fetching PGs:", error);
+      setSearchMessage("Unable to load PG listings.");
+    });
+}, []);
   // Search and filter PGs
   function handleSearch() {
 
@@ -41,7 +37,8 @@ function Home() {
 
       const matchesLocation =
         location.trim() === "" ||
-        pg.location.toLowerCase().includes(location.trim().toLowerCase());
+        pg.location.toLowerCase().includes(location.trim().toLowerCase()) ||
+        pg.address.toLowerCase().includes(location.trim().toLowerCase());
 
       const matchesRent =
         maxRent === "" || pg.rent <= Number(maxRent);
@@ -51,7 +48,6 @@ function Home() {
     });
 
     setFilteredPGs(results);
-
     setSearchMessage(`${results.length} PG(s) found.`);
 
   }
@@ -121,11 +117,17 @@ function Home() {
             filteredPGs.map((pg) => (
               <PGCard
                 key={pg.id}
+                id={pg.id}
                 name={pg.name}
                 location={pg.location}
                 rent={pg.rent}
                 roomType={pg.roomType}
-              />
+                facilities={pg.facilities}
+                description={pg.description}
+                ownerName={pg.ownerName}
+                imageUrls={pg.imageUrls}
+            />
+              
             ))
 
           ) : (
@@ -135,7 +137,9 @@ function Home() {
                 ? "Search to view available PGs."
                 : searchMessage === "Please enter a location or maximum rent."
                   ? "Enter search details to find PGs."
-                  : "No PGs found."
+                  : searchMessage === "Unable to load PG listings."
+                    ? searchMessage
+                    : "No PGs found."
               }
             </p>
 

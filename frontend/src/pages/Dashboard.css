@@ -1,0 +1,463 @@
+.dashboard-container {
+  min-height: 85vh;
+  padding: 40px 6%;
+  background: #f1f5f9;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  color: #172554;
+  margin-bottom: 8px;
+}
+
+.dashboard-header p,
+.profile-details p {
+  color: #64748b;
+}
+
+.dashboard-role {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 9px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.dashboard-profile,
+.dashboard-action-card,
+.owner-summary-card,
+.owner-status-card,
+.owner-listing-card,
+.pg-management-form {
+  background: white;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-profile {
+  margin-bottom: 30px;
+}
+
+.dashboard-profile h2,
+.dashboard-section-title,
+.pg-management-form h2,
+.owner-listings-section h2 {
+  color: #172554;
+  margin-bottom: 20px;
+}
+
+.profile-details p {
+  margin: 12px 0;
+}
+
+.status-approved {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.status-pending {
+  color: #d97706;
+  font-weight: 600;
+}
+
+.status-rejected {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.dashboard-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.dashboard-action-card {
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-action-card > span:first-child {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.dashboard-action-card h3 {
+  color: #172554;
+  margin-bottom: 10px;
+}
+
+.dashboard-action-card p {
+  color: #64748b;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.dashboard-action-card a,
+.dashboard-primary-link {
+  display: inline-block;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  margin-top: auto;
+}
+
+.dashboard-action-card a:hover,
+.dashboard-primary-link:hover {
+  background: #1d4ed8;
+}
+
+.feature-note {
+  color: #64748b;
+  font-size: 13px;
+  margin-top: auto;
+}
+
+.owner-status-card {
+  border-left: 4px solid #d97706;
+}
+
+.owner-status-card h3 {
+  color: #92400e;
+  margin-bottom: 10px;
+}
+
+.owner-status-card p {
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.owner-summary-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.owner-summary-card h3 {
+  color: #172554;
+  margin-bottom: 8px;
+}
+
+.owner-summary-card p {
+  color: #64748b;
+}
+
+.owner-summary-card strong {
+  font-size: 30px;
+  color: #2563eb;
+}
+
+/* Add / Edit PG form */
+
+.pg-management-form {
+  margin-bottom: 25px;
+}
+
+.pg-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pg-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pg-form-field label {
+  color: #334155;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.pg-form-field input,
+.pg-form-field select,
+.pg-form-field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.pg-form-field input:focus,
+.pg-form-field select:focus,
+.pg-form-field textarea:focus {
+  border-color: #2563eb;
+}
+
+.pg-form-field textarea {
+  resize: vertical;
+}
+
+.pg-form-full {
+  grid-column: 1 / -1;
+}
+
+.pg-form-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.pg-form-buttons button,
+.owner-listing-buttons button {
+  border: none;
+  background: #2563eb;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.pg-form-buttons button:hover,
+.owner-listing-buttons button:hover {
+  background: #1d4ed8;
+}
+
+.pg-form-buttons button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pg-form-buttons .cancel-button {
+  background: #64748b;
+}
+
+.pg-form-buttons .cancel-button:hover {
+  background: #475569;
+}
+
+/* Owner PG listings */
+
+.owner-listings-section {
+  margin-top: 30px;
+}
+
+.owner-listings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.owner-listing-card h3 {
+  color: #172554;
+  margin-bottom: 12px;
+}
+
+.owner-listing-card p {
+  color: #64748b;
+  margin: 8px 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.owner-listing-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pg-status {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.owner-listing-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.owner-listing-buttons .delete-button {
+  background: #dc2626;
+}
+
+.owner-listing-buttons .delete-button:hover {
+  background: #b91c1c;
+}
+
+.dashboard-success {
+  color: #15803d;
+  background: #dcfce7;
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin: 15px 0;
+}
+
+.dashboard-error {
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin: 15px 0;
+}
+
+@media (max-width: 768px) {
+  .dashboard-actions,
+  .owner-listings {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-container {
+    padding: 25px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .owner-listing-heading {
+    flex-direction: column;
+  }
+}
+
+
+/* PG Image Upload */
+
+.pg-image-upload {
+  margin-top: 20px;
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px dashed #94a3b8;
+  border-radius: 8px;
+}
+
+.pg-image-upload h4 {
+  color: #172554;
+  margin-bottom: 12px;
+}
+
+.pg-image-upload input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  color: #475569;
+}
+
+.pg-image-upload p {
+  margin: 12px 0;
+  color: #64748b;
+}
+
+.pg-image-upload > button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.pg-image-upload > button:hover {
+  background: #1d4ed8;
+}
+
+.pg-image-upload > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.owner-image-gallery,
+.image-preview-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.owner-image-gallery img,
+.image-preview-list img {
+  width: 110px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 1px solid #e2e8f0;
+}
+
+@media (max-width: 480px) {
+  .owner-image-gallery img,
+  .image-preview-list img {
+    width: 85px;
+    height: 75px;
+  }
+}
+
+
+.owner-image-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.owner-image-item {
+  width: 140px;
+  min-width: 0;
+}
+
+.owner-image-item img {
+  display: block;
+  width: 140px;
+  height: 105px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 1px solid #e2e8f0;
+}
+
+.delete-image-button {
+  width: 100%;
+  margin-top: 7px;
+  padding: 7px 8px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.delete-image-button:hover {
+  background: #b91c1c;
+}
+
+.delete-image-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .owner-image-item,
+  .owner-image-item img {
+    width: 115px;
+  }
+}
+
