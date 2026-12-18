@@ -43,3 +43,41 @@
 .pg-card-content {
   padding: 18px;
 }
+
+
+.pg-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.favorite-button {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #e11d48;
+  border-radius: 6px;
+  background: white;
+  color: #e11d48;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.favorite-button.favorited {
+  background: #fff1f2;
+}
+
+.favorite-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.favorite-success {
+  color: #15803d;
+  font-size: 13px;
+}
+
+.favorite-error {
+  color: #dc2626;
+  font-size: 13px;
+}

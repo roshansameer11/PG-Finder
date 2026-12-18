@@ -1,4 +1,6 @@
+
 import { Link, useNavigate } from "react-router-dom";
+import NotificationBell from "./NotificationBell";
 import "./Navbar.css";
 
 function Navbar() {
@@ -28,16 +30,21 @@ function Navbar() {
 
         {token && user ? (
           <>
-            <li>
-              <Link to={dashboardPath}>Dashboard</Link>
-            </li>
+            <li><Link to={dashboardPath}>Dashboard</Link></li>
+
+            {["USER", "OWNER"].includes(user.role) && (
+              <li><NotificationBell /></li>
+            )}
 
             <li className="welcome-user">
               Welcome, {user.name}
             </li>
 
             <li>
-              <button className="logout-button" onClick={handleLogout}>
+              <button
+                className="logout-button"
+                onClick={handleLogout}
+              >
                 Logout
               </button>
             </li>

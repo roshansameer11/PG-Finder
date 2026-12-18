@@ -37,6 +37,15 @@ function Dashboard() {
   const [uploadingId, setUploadingId] = useState(null);
   const [deletingImageId, setDeletingImageId] = useState(null);
 
+
+  // Favorites states
+  const [favorites, setFavorites] = useState([]);
+  const [favoritesLoading, setFavoritesLoading] = useState(false);
+  const [favoritesError, setFavoritesError] = useState("");
+  const [favoritesMessage, setFavoritesMessage] = useState("");
+  const [removingFavoriteId, setRemovingFavoriteId] = useState(null);
+
+
   // Load owner's PG listings and their images
   async function loadOwnerPGs() {
     setLoading(true);
@@ -72,6 +81,14 @@ function Dashboard() {
       loadOwnerPGs();
     }
   }, []);
+
+
+  useEffect(() => {
+    if (user?.role === "USER") {
+      loadFavorites();
+    }
+  }, []);
+
 
   // Form handling
   function handleChange(event) {
@@ -275,6 +292,52 @@ function Dashboard() {
       setDeletingImageId(null);
     }
   }
+  
+
+  // Load user's favorite PGs
+  async function loadFavorites() {
+    setFavoritesLoading(true);
+    setFavoritesError("");
+
+    try {
+      const data = await apiRequest("/api/favorites");
+      setFavorites(data || []);
+    } catch (err) {
+      setFavoritesError(err.message || "Unable to load favorites.");
+    } finally {
+      setFavoritesLoading(false);
+    }
+  }
+
+  // Remove a PG from favorites
+  async function handleRemoveFavorite(pgId) {
+    const confirmed = window.confirm(
+      "Are you sure you want to remove this PG from favorites?"
+    );
+
+    if (!confirmed) return;
+
+    setRemovingFavoriteId(pgId);
+    setFavoritesError("");
+    setFavoritesMessage("");
+
+    try {
+      await apiRequest(`/api/favorites/${pgId}`, {
+        method: "DELETE",
+      });
+
+      setFavorites((previous) =>
+        previous.filter((favorite) => favorite.pgId !== pgId)
+      );
+
+      setFavoritesMessage("PG removed from favorites successfully.");
+    } catch (err) {
+      setFavoritesError(err.message || "Unable to remove favorite.");
+    } finally {
+      setRemovingFavoriteId(null);
+    }
+  }
+
 
   if (!user) {
     return (
@@ -324,42 +387,96 @@ function Dashboard() {
         </div>
       </div>
 
+      
       {/* USER DASHBOARD */}
       {user.role === "USER" && (
         <>
-          <h2 className="dashboard-section-title">
-            My Activities
-          </h2>
+          <h2 className="dashboard-section-title">My Activities</h2>
 
           <div className="dashboard-actions">
-
             <div className="dashboard-action-card">
               <span>🏠</span>
               <h3>Browse PGs</h3>
-              <p>
-                Explore available PG accommodations.
-              </p>
-              <Link to="/browse-pgs">
-                Browse Now
-              </Link>
+              <p>Explore available PG accommodations.</p>
+              <Link to="/browse-pgs">Browse Now</Link>
             </div>
 
             <div className="dashboard-action-card">
               <span>❤️</span>
               <h3>My Favorites</h3>
-              <p>
-                Keep track of PG accommodations you like.
-              </p>
-              <span className="feature-note">
-                Favorites section coming next
-              </span>
+              <p>{favorites.length} saved PG(s)</p>
+              <a href="#my-favorites">View Favorites</a>
             </div>
-
           </div>
+
+          <section className="my-favorites-section" id="my-favorites">
+            <h2>❤️ My Favorite PGs</h2>
+
+            {favoritesMessage && (
+              <p className="dashboard-success">{favoritesMessage}</p>
+            )}
+
+            {favoritesError && (
+              <p className="dashboard-error">{favoritesError}</p>
+            )}
+
+            {favoritesLoading ? (
+              <p>Loading your favorite PGs...</p>
+            ) : favorites.length === 0 ? (
+              <p>You haven't saved any PGs yet. Browse PGs and add your favorites!</p>
+            ) : (
+              <div className="favorites-grid">
+                {favorites.map((favorite) => (
+                  <div className="favorite-card" key={favorite.id}>
+                    <div className="favorite-card-icon">🏠</div>
+
+                    <h3>{favorite.pgName}</h3>
+
+                    <p>
+                      <strong>Location:</strong> {favorite.location}
+                    </p>
+
+                    <p>
+                      <strong>Rent:</strong> ₹
+                      {Number(favorite.rent).toLocaleString("en-IN")}/month
+                    </p>
+
+                    <p>
+                      <strong>Room Type:</strong> {favorite.roomType}
+                    </p>
+
+                    <p className="favorite-added-date">
+                      Saved on:{" "}
+                      {favorite.addedAt
+                        ? new Date(favorite.addedAt).toLocaleDateString("en-IN")
+                        : "N/A"}
+                    </p>
+
+                    <div className="favorite-card-actions">
+                      <Link to={`/pg/${favorite.pgId}`}>
+                        View PG
+                      </Link>
+
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveFavorite(favorite.pgId)}
+                        disabled={removingFavoriteId === favorite.pgId}
+                      >
+                        {removingFavoriteId === favorite.pgId
+                          ? "Removing..."
+                          : "Remove"}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
 
           <BookingSection role="USER" />
         </>
       )}
+
 
       {/* OWNER DASHBOARD */}
       {user.role === "OWNER" && (

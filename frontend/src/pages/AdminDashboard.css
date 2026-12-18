@@ -244,3 +244,9 @@
 .admin-table td:last-child {
   min-width: 160px;
 }
+
+.admin-notification-area {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 15px;
+}
