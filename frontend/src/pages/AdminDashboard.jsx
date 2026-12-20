@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import apiRequest from "../services/api";
 import "./AdminDashboard.css";
-import NotificationBell from "../components/NotificationBell";
 
 const sections = [
   "Dashboard",
@@ -228,15 +227,13 @@ function AdminDashboard() {
         </table>
       </div>
     );
-  }
+  } 
 
   return (
     <div className="admin-layout">
       <aside className="admin-sidebar">
 
-        <div className="admin-notification-area">
-    <NotificationBell />
-  </div>
+        
         <h2>PG Finder</h2>
         <p className="admin-label">ADMIN PANEL</p>
 

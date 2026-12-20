@@ -99,9 +99,6 @@ public class SecurityConfig {
                 // User APIs
                 .requestMatchers("/api/favorites/**").hasRole("USER")
 
-                .requestMatchers("/api/notifications/**")
-                .hasAnyRole("USER", "OWNER")
-
                 // User booking history
                 .requestMatchers(
                     HttpMethod.GET,

@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import PGCard from "../components/PGCard";
 import "./Home.css";
+import "./BrowsePGs.css";
 import apiRequest from "../services/api";
 
 function BrowsePGs() {

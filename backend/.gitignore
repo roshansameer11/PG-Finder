@@ -31,3 +31,16 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Generated PG images
+backend/uploads/
+pg-images/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and build
+frontend/node_modules/
+frontend/dist/

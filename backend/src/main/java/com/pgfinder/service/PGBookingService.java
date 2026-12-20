@@ -23,18 +23,15 @@ public class PGBookingService {
     private final PGBookingRepository bookingRepository;
     private final PGRepository pgRepository;
     private final UserRepository userRepository;
-    private final NotificationService notificationService;
 
     public PGBookingService(
             PGBookingRepository bookingRepository,
             PGRepository pgRepository,
-            UserRepository userRepository,
-            NotificationService notificationService) {
+            UserRepository userRepository) {
 
         this.bookingRepository = bookingRepository;
         this.pgRepository = pgRepository;
         this.userRepository = userRepository;
-        this.notificationService = notificationService;
     }
 
     @Transactional
@@ -73,13 +70,6 @@ public class PGBookingService {
 
         PGBooking savedBooking =
                 bookingRepository.save(booking);
-
-        // Notify PG owner about the new booking
-        notificationService.createNotification(
-                pg.getOwner().getId(),
-                "New booking request received for " + pg.getName(),
-                "BOOKING"
-        );
 
         return convertToResponse(savedBooking);
     }
@@ -190,14 +180,6 @@ public class PGBookingService {
 
         PGBooking updatedBooking =
                 bookingRepository.save(booking);
-
-        // Notify user about booking status
-        notificationService.createNotification(
-                booking.getUser().getId(),
-                "Your booking for " + booking.getPg().getName()
-                        + " has been " + status.toLowerCase() + ".",
-                "BOOKING"
-        );
 
         return convertToResponse(updatedBooking);
     }

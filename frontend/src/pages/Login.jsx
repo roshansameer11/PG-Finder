@@ -1,91 +1,167 @@
 
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import "./Login.css";
+import { Link, useNavigate } from "react-router-dom";
 import apiRequest from "../services/api";
+import "./Login.css";
 
 function Login() {
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const navigate = useNavigate();
-
-  async function handleLogin(event) {
-    event.preventDefault();
+  async function handleLogin(e) {
+    e.preventDefault();
 
     setMessage("");
     setLoading(true);
 
     try {
-  const data = await apiRequest("/api/users/login", {
-    method: "POST",
-    body: JSON.stringify({ email, password }),
-  });
+      const data = await apiRequest("/api/users/login", {
+        method: "POST",
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
 
-  if (!data.token) {
-    throw new Error("Login response does not contain a JWT token.");
-  }
+      if (!data.token) {
+        throw new Error("Login failed. Token not received.");
+      }
 
-  localStorage.setItem("token", data.token);
+      localStorage.setItem("token", data.token);
 
-  localStorage.setItem(
-    "user",
-    JSON.stringify({
-      name: data.name,
-      email: data.email,
-      role: data.role,
-      ownerStatus: data.ownerStatus,
-    })
-  );
+      localStorage.setItem(
+        "user",
+        JSON.stringify({
+          name: data.name,
+          email: data.email,
+          role: data.role,
+          ownerStatus: data.ownerStatus,
+        })
+      );
 
-  setMessage("Login successful!");
-  if (data.role === "ADMIN") {
-  navigate("/admin");
-} else {
-  navigate("/dashboard");
-}
-} catch (error) {
-  setMessage(error.message || "Something went wrong.");
-} finally {
-  setLoading(false);
-}
+      setMessage("Login successful! Welcome back.");
+
+      navigate("/browse-pgs");
+    } catch (error) {
+      setMessage(error.message || "Invalid email or password.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
-    <div className="login-container">
-      <form className="login-form" onSubmit={handleLogin}>
-        <h1>Login to PG Finder</h1>
+    <div className="login-page">
+      <div className="login-decoration decoration-one"></div>
+      <div className="login-decoration decoration-two"></div>
 
-        <label>Email</label>
-        <input
-          type="email"
-          placeholder="Enter your email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          required
-        />
+      <div className="login-container">
 
-        <label>Password</label>
-        <input
-          type="password"
-          placeholder="Enter your password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          required
-        />
+        <div className="login-left">
+          <div className="login-brand">
+            <div className="brand-icon">PG</div>
+            <h2>PG Finder</h2>
+          </div>
 
-        <button type="submit" disabled={loading}>
-          {loading ? "Logging in..." : "Login"}
-        </button>
+          <div className="login-welcome">
+            <span className="welcome-tag">WELCOME BACK</span>
 
-        {message && <p className="login-message">{message}</p>}
+            <h1>
+              Find Your
+              <br />
+              <span>Perfect Stay.</span>
+            </h1>
 
-        <p className="register-link">
-          Don't have an account? <Link to="/register">Register</Link>
-        </p>
-      </form>
+            <p>
+              Your comfortable stay is just one login away.
+              Discover PG accommodations that feel like home.
+            </p>
+          </div>
+
+          <div className="login-features">
+            <div className="feature-item">
+              <span>✓</span>
+              Easy PG Search
+            </div>
+
+            <div className="feature-item">
+              <span>✓</span>
+              Comfortable Accommodation
+            </div>
+
+            <div className="feature-item">
+              <span>✓</span>
+              Simple Booking
+            </div>
+          </div>
+        </div>
+
+        <div className="login-right">
+          <div className="login-form-wrapper">
+
+            <div className="login-heading">
+              <h2>Login</h2>
+              <p>Enter your details to access your account.</p>
+            </div>
+
+            <form onSubmit={handleLogin}>
+
+              <div className="login-input-group">
+                <label>Email Address</label>
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="login-input-group">
+                <label>Password</label>
+                <input
+                  type="password"
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
+
+              {message && (
+                <p className="login-message">{message}</p>
+              )}
+
+              <button
+                type="submit"
+                className="login-submit-button"
+                disabled={loading}
+              >
+                {loading ? "Logging in..." : "Login to Account"}
+              </button>
+
+            </form>
+
+            <div className="login-register">
+              <p>
+                Don't have an account?{" "}
+                <Link to="/register">Create Account</Link>
+              </p>
+            </div>
+
+            <div className="login-footer">
+              <span>PG Finder</span>
+              <span>•</span>
+              <span>Your stay, your comfort.</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
     </div>
   );
 }

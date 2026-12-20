@@ -1,182 +1,265 @@
+
+/* ==============================
+   MAIN DASHBOARD
+================================ */
+
 .dashboard-container {
   min-height: 85vh;
   padding: 40px 6%;
-  background: #f1f5f9;
+  background: linear-gradient(135deg, #f5f3ff, #eff6ff);
+  box-sizing: border-box;
 }
 
 .dashboard-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
+  gap: 20px;
   margin-bottom: 30px;
+  padding: 28px 32px;
+  color: white;
+  background: linear-gradient(120deg, #312e81, #4f46e5, #2563eb);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(49, 46, 129, 0.15);
 }
 
 .dashboard-header h1 {
-  color: #172554;
-  margin-bottom: 8px;
+  color: white;
+  margin: 0 0 8px;
+  font-size: 28px;
 }
 
-.dashboard-header p,
-.profile-details p {
-  color: #64748b;
+.dashboard-header p {
+  color: #e0e7ff;
+  margin: 0;
+  font-size: 15px;
 }
 
 .dashboard-role {
-  background: #dbeafe;
-  color: #1d4ed8;
-  padding: 9px 16px;
-  border-radius: 20px;
-  font-weight: 600;
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.5px;
 }
+
+/* ==============================
+   ACCOUNT INFORMATION
+================================ */
 
 .dashboard-profile,
 .dashboard-action-card,
 .owner-summary-card,
 .owner-status-card,
 .owner-listing-card,
-.pg-management-form {
+.pg-management-form,
+.my-favorites-section {
   background: white;
-  border-radius: 10px;
-  padding: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e8eaf4;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(30, 41, 59, 0.05);
 }
 
 .dashboard-profile {
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 }
 
 .dashboard-profile h2,
 .dashboard-section-title,
 .pg-management-form h2,
-.owner-listings-section h2 {
-  color: #172554;
-  margin-bottom: 20px;
+.owner-listings-section h2,
+.my-favorites-section h2 {
+  color: #1e1b4b;
+  margin: 0 0 20px;
+  font-size: 21px;
+}
+
+.profile-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 25px;
 }
 
 .profile-details p {
-  margin: 12px 0;
+  color: #64748b;
+  margin: 0;
+  padding: 13px 15px;
+  background: #f8fafc;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.profile-details strong {
+  color: #334155;
 }
 
 .status-approved {
   color: #15803d;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .status-pending {
   color: #d97706;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .status-rejected {
   color: #dc2626;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+/* ==============================
+   USER DASHBOARD ACTIONS
+================================ */
+
+.dashboard-section-title {
+  margin-bottom: 20px;
 }
 
 .dashboard-actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 20px;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 30px;
 }
 
 .dashboard-action-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  box-sizing: border-box;
-  overflow-wrap: anywhere;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-action-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.1);
 }
 
 .dashboard-action-card > span:first-child {
-  font-size: 30px;
-  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  margin-bottom: 17px;
+  border-radius: 14px;
+  background: #eef2ff;
+  font-size: 29px;
 }
 
 .dashboard-action-card h3 {
-  color: #172554;
-  margin-bottom: 10px;
+  color: #1e1b4b;
+  margin: 0 0 10px;
+  font-size: 19px;
 }
 
 .dashboard-action-card p {
   color: #64748b;
-  line-height: 1.5;
-  margin-bottom: 18px;
+  line-height: 1.6;
+  margin: 0 0 20px;
 }
 
 .dashboard-action-card a,
 .dashboard-primary-link {
   display: inline-block;
-  background: #2563eb;
+  align-self: flex-start;
+  background: linear-gradient(120deg, #4f46e5, #2563eb);
   color: white;
   text-decoration: none;
-  padding: 10px 16px;
-  border-radius: 6px;
+  padding: 11px 19px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
   margin-top: auto;
+  transition: 0.2s ease;
 }
 
 .dashboard-action-card a:hover,
 .dashboard-primary-link:hover {
-  background: #1d4ed8;
+  background: #3730a3;
+  transform: translateY(-1px);
 }
 
-.feature-note {
-  color: #64748b;
-  font-size: 13px;
-  margin-top: auto;
-}
-
-.owner-status-card {
-  border-left: 4px solid #d97706;
-}
-
-.owner-status-card h3 {
-  color: #92400e;
-  margin-bottom: 10px;
-}
-
-.owner-status-card p {
-  color: #64748b;
-  line-height: 1.5;
-}
+/* ==============================
+   OWNER DASHBOARD
+================================ */
 
 .owner-summary-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 25px;
+  background: linear-gradient(120deg, #ffffff, #eef2ff);
 }
 
 .owner-summary-card h3 {
-  color: #172554;
-  margin-bottom: 8px;
+  color: #1e1b4b;
+  margin: 0 0 8px;
+  font-size: 19px;
 }
 
 .owner-summary-card p {
   color: #64748b;
+  margin: 0;
 }
 
 .owner-summary-card strong {
-  font-size: 30px;
-  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  border-radius: 15px;
+  background: #e0e7ff;
+  color: #4338ca;
+  font-size: 27px;
 }
 
-/* Add / Edit PG form */
+.owner-status-card {
+  border-left: 5px solid #f59e0b;
+  background: #fffbeb;
+  margin-bottom: 25px;
+}
+
+.owner-status-card h3 {
+  color: #92400e;
+  margin: 0 0 10px;
+}
+
+.owner-status-card p {
+  color: #78716c;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==============================
+   ADD / EDIT PG FORM
+================================ */
 
 .pg-management-form {
-  margin-bottom: 25px;
+  margin-bottom: 28px;
+}
+
+.pg-management-form h2 {
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .pg-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
 .pg-form-field {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .pg-form-field label {
@@ -189,19 +272,23 @@
 .pg-form-field select,
 .pg-form-field textarea {
   width: 100%;
-  padding: 11px 12px;
+  padding: 12px 13px;
   border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 14px;
   font-family: inherit;
+  color: #334155;
+  background: #fff;
   outline: none;
   box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .pg-form-field input:focus,
 .pg-form-field select:focus,
 .pg-form-field textarea:focus {
-  border-color: #2563eb;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
 }
 
 .pg-form-field textarea {
@@ -214,24 +301,27 @@
 
 .pg-form-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
-  margin-top: 20px;
+  margin-top: 22px;
 }
 
 .pg-form-buttons button,
 .owner-listing-buttons button {
   border: none;
-  background: #2563eb;
+  background: #4f46e5;
   color: white;
-  padding: 10px 18px;
-  border-radius: 6px;
+  padding: 11px 20px;
+  border-radius: 7px;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
 }
 
 .pg-form-buttons button:hover,
 .owner-listing-buttons button:hover {
-  background: #1d4ed8;
+  background: #3730a3;
 }
 
 .pg-form-buttons button:disabled {
@@ -247,27 +337,43 @@
   background: #475569;
 }
 
-/* Owner PG listings */
+/* ==============================
+   OWNER PG LISTINGS
+================================ */
 
 .owner-listings-section {
-  margin-top: 30px;
+  margin-top: 32px;
+}
+
+.owner-listings-section > h2 {
+  margin-bottom: 20px;
 }
 
 .owner-listings {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 22px;
+}
+
+.owner-listing-card {
+  min-width: 0;
+  transition: box-shadow 0.2s ease;
+}
+
+.owner-listing-card:hover {
+  box-shadow: 0 8px 22px rgba(30, 41, 59, 0.09);
 }
 
 .owner-listing-card h3 {
-  color: #172554;
-  margin-bottom: 12px;
+  color: #1e1b4b;
+  margin: 0;
+  font-size: 19px;
 }
 
 .owner-listing-card p {
   color: #64748b;
-  margin: 8px 0;
-  line-height: 1.5;
+  margin: 10px 0;
+  line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
@@ -275,19 +381,29 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .pg-status {
-  font-size: 12px;
-  font-weight: 600;
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  font-size: 11px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 .owner-listing-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid #e2e8f0;
 }
 
 .owner-listing-buttons .delete-button {
@@ -298,87 +414,52 @@
   background: #b91c1c;
 }
 
-.dashboard-success {
-  color: #15803d;
-  background: #dcfce7;
-  padding: 12px 15px;
-  border-radius: 6px;
-  margin: 15px 0;
-}
-
-.dashboard-error {
-  color: #dc2626;
-  background: #fee2e2;
-  padding: 12px 15px;
-  border-radius: 6px;
-  margin: 15px 0;
-}
-
-@media (max-width: 768px) {
-  .dashboard-actions,
-  .owner-listings {
-    grid-template-columns: 1fr;
-  }
-
-  .pg-form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .dashboard-container {
-    padding: 25px 18px;
-  }
-}
-
-@media (max-width: 480px) {
-  .dashboard-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .owner-listing-heading {
-    flex-direction: column;
-  }
-}
-
-
-/* PG Image Upload */
+/* ==============================
+   PG IMAGE UPLOAD
+================================ */
 
 .pg-image-upload {
-  margin-top: 20px;
-  padding: 16px;
+  margin-top: 18px;
+  padding: 17px;
   background: #f8fafc;
-  border: 1px dashed #94a3b8;
-  border-radius: 8px;
+  border: 1px dashed #a5b4fc;
+  border-radius: 10px;
 }
 
-.pg-image-upload h4 {
-  color: #172554;
-  margin-bottom: 12px;
+.pg-image-upload h4,
+.owner-image-section h4 {
+  color: #312e81;
+  margin: 0 0 13px;
+  font-size: 15px;
 }
 
 .pg-image-upload input[type="file"] {
   width: 100%;
   max-width: 100%;
   color: #475569;
+  font-size: 13px;
 }
 
-.pg-image-upload p {
+.pg-image-upload p,
+.no-pg-images {
   margin: 12px 0;
   color: #64748b;
+  font-size: 13px;
 }
 
 .pg-image-upload > button {
-  background: #2563eb;
+  background: #4f46e5;
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 7px;
   padding: 10px 16px;
   margin-top: 12px;
   cursor: pointer;
+  font-weight: 600;
 }
 
 .pg-image-upload > button:hover {
-  background: #1d4ed8;
+  background: #3730a3;
 }
 
 .pg-image-upload > button:disabled {
@@ -386,67 +467,48 @@
   cursor: not-allowed;
 }
 
+.owner-image-section {
+  margin: 15px 0;
+}
+
 .owner-image-gallery,
 .image-preview-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
   margin: 15px 0;
 }
 
-.owner-image-gallery img,
-.image-preview-list img {
-  width: 110px;
-  height: 85px;
-  object-fit: cover;
-  border-radius: 7px;
-  border: 1px solid #e2e8f0;
-}
-
-@media (max-width: 480px) {
-  .owner-image-gallery img,
-  .image-preview-list img {
-    width: 85px;
-    height: 75px;
-  }
-}
-
-
-.owner-image-gallery {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 16px 0;
-}
-
 .owner-image-item {
-  width: 140px;
+  width: 135px;
   min-width: 0;
 }
 
-.owner-image-item img {
+.owner-image-item img,
+.image-preview-list img {
   display: block;
-  width: 140px;
-  height: 105px;
+  width: 100%;
+  height: 100px;
   object-fit: cover;
-  border-radius: 7px;
+  border-radius: 8px;
   border: 1px solid #e2e8f0;
 }
 
 .delete-image-button {
   width: 100%;
   margin-top: 7px;
-  padding: 7px 8px;
-  background: #dc2626;
-  color: white;
+  padding: 8px;
+  background: #fee2e2;
+  color: #b91c1c;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 12px;
+  font-weight: 600;
 }
 
 .delete-image-button:hover {
-  background: #b91c1c;
+  background: #fecaca;
 }
 
 .delete-image-button:disabled {
@@ -454,22 +516,12 @@
   cursor: not-allowed;
 }
 
-@media (max-width: 480px) {
-  .owner-image-item,
-  .owner-image-item img {
-    width: 115px;
-  }
-}
-
-
-/* My Favorites */
+/* ==============================
+   USER FAVORITES
+================================ */
 
 .my-favorites-section {
-  margin-top: 35px;
-  padding: 25px;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  margin-top: 30px;
 }
 
 .my-favorites-section h2 {
@@ -478,33 +530,55 @@
 
 .favorites-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
 }
 
 .favorite-card {
+  min-width: 0;
   padding: 20px;
   border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  border-radius: 11px;
   background: #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.favorite-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(30, 41, 59, 0.08);
 }
 
 .favorite-card-icon {
-  font-size: 30px;
-  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 13px;
+  border-radius: 12px;
+  background: #eef2ff;
+  font-size: 26px;
 }
 
 .favorite-card h3 {
-  margin-bottom: 12px;
+  color: #1e1b4b;
+  margin: 0 0 13px;
+  font-size: 17px;
 }
 
 .favorite-card p {
-  margin: 8px 0;
-  color: #475569;
+  margin: 9px 0;
+  color: #64748b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.favorite-card p strong {
+  color: #334155;
 }
 
 .favorite-added-date {
-  font-size: 13px;
+  font-size: 12px !important;
   color: #94a3b8 !important;
 }
 
@@ -517,23 +591,32 @@
 .favorite-card-actions a,
 .favorite-card-actions button {
   flex: 1;
-  padding: 9px;
-  border-radius: 6px;
+  padding: 10px 8px;
+  border-radius: 7px;
   text-align: center;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .favorite-card-actions a {
-  background: #2563eb;
+  background: #4f46e5;
   color: white;
   text-decoration: none;
 }
 
+.favorite-card-actions a:hover {
+  background: #3730a3;
+}
+
 .favorite-card-actions button {
-  border: 1px solid #dc2626;
-  background: white;
+  border: 1px solid #fecaca;
+  background: #fff;
   color: #dc2626;
+}
+
+.favorite-card-actions button:hover {
+  background: #fef2f2;
 }
 
 .favorite-card-actions button:disabled {
@@ -541,4 +624,113 @@
   cursor: not-allowed;
 }
 
+/* ==============================
+   SUCCESS / ERROR MESSAGES
+================================ */
 
+.dashboard-success {
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  padding: 13px 16px;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+
+.dashboard-error {
+  color: #b91c1c;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  padding: 13px 16px;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+  .dashboard-container {
+    padding: 30px 4%;
+  }
+
+  .owner-listings {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-details {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-form-full {
+    grid-column: auto;
+  }
+
+  .dashboard-container {
+    padding: 24px 16px;
+  }
+
+  .dashboard-header {
+    padding: 23px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 21px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 23px;
+  }
+
+  .dashboard-profile,
+  .dashboard-action-card,
+  .owner-summary-card,
+  .owner-status-card,
+  .owner-listing-card,
+  .pg-management-form,
+  .my-favorites-section {
+    padding: 19px;
+  }
+
+  .owner-summary-card strong {
+    width: 52px;
+    height: 52px;
+    font-size: 23px;
+  }
+
+  .owner-listing-heading {
+    flex-direction: column;
+  }
+
+  .owner-image-item {
+    width: 115px;
+  }
+
+  .owner-image-item img,
+  .image-preview-list img {
+    height: 85px;
+  }
+
+  .favorite-card-actions {
+    flex-direction: column;
+  }
+
+  .pg-form-buttons button {
+    flex: 1;
+  }
+}

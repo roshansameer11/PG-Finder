@@ -1,20 +1,24 @@
 
 .pg-details-link {
-  display: inline-block;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
   background-color: #2563eb;
   color: white;
   text-decoration: none;
-  padding: 9px 18px;
-  border-radius: 5px;
+  text-align: center;
+  padding: 12px 18px;
+  border-radius: 7px;
   margin-top: 10px;
+  font-weight: 600;
 }
 
 .pg-details-link:hover {
   background-color: #1d4ed8;
 }
 
+/* PG images */
 
-/* Keep PG listing images inside their cards */
 .pg-image {
   display: block;
   width: 100%;
@@ -43,7 +47,6 @@
 .pg-card-content {
   padding: 18px;
 }
-
 
 .pg-card-actions {
   display: flex;
