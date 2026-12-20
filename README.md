@@ -750,5 +750,3 @@ If you find this project useful:
 - 💡 Suggest improvements
 
 ---
-
-**Made with ❤️ using Java, Spring Boot, React.js and MySQL.**
