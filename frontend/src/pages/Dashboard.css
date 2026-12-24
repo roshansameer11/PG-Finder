@@ -734,3 +734,35 @@
     flex: 1;
   }
 }
+
+/* Account Settings */
+.dashboard-profile {
+  margin-bottom: 25px;
+}
+
+/* Delete Account Button */
+.delete-button {
+  background-color: #dc2626;
+  color: #ffffff;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.delete-button:hover {
+  background-color: #b91c1c;
+  transform: translateY(-1px);
+}
+
+.delete-button:active {
+  transform: translateY(0);
+}
+
+.delete-button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}

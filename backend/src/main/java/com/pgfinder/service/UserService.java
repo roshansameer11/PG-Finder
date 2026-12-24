@@ -1,8 +1,10 @@
 
 package com.pgfinder.service;
 
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.pgfinder.entity.User;
 import com.pgfinder.exception.BadRequestException;
@@ -15,24 +17,25 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JdbcTemplate jdbcTemplate;
 
     public UserService(UserRepository userRepository,
-                       PasswordEncoder passwordEncoder) {
+                       PasswordEncoder passwordEncoder,
+                       JdbcTemplate jdbcTemplate) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jdbcTemplate = jdbcTemplate;
     }
 
     // User Registration
     public User registerUser(User user) {
 
-        // Check whether email already exists
         if (userRepository.findByEmail(user.getEmail()).isPresent()) {
             throw new DuplicateResourceException(
                     "Email already registered!"
             );
         }
 
-        // Get and validate role
         String role = user.getRole();
 
         if (role == null || role.isBlank()) {
@@ -49,20 +52,16 @@ public class UserService {
 
         user.setRole(role);
 
-        // Set owner approval status
         if (role.equals("OWNER")) {
             user.setOwnerStatus("PENDING");
         } else {
             user.setOwnerStatus(null);
         }
 
-        // Encode password using BCrypt
-        String encodedPassword =
-                passwordEncoder.encode(user.getPassword());
+        user.setPassword(
+                passwordEncoder.encode(user.getPassword())
+        );
 
-        user.setPassword(encodedPassword);
-
-        // Save user in MySQL
         return userRepository.save(user);
     }
 
@@ -83,5 +82,80 @@ public class UserService {
         }
 
         return user;
+    }
+
+    // Delete USER or OWNER Account
+    @Transactional
+    public void deleteAccount(String email) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new BadRequestException("Account not found!")
+                );
+
+        Long userId = user.getId();
+
+        // Protect ADMIN accounts
+        if ("ADMIN".equalsIgnoreCase(user.getRole())) {
+            throw new BadRequestException(
+                    "Admin account cannot be deleted!"
+            );
+        }
+
+        // Delete bookings created by this user
+        jdbcTemplate.update(
+                "DELETE FROM pg_bookings WHERE user_id = ?",
+                userId
+        );
+
+        // Delete favorites created by this user
+        jdbcTemplate.update(
+                "DELETE FROM pg_favorites WHERE user_id = ?",
+                userId
+        );
+
+        // Delete reviews created by this user
+        jdbcTemplate.update(
+                "DELETE FROM pg_reviews WHERE user_id = ?",
+                userId
+        );
+
+        // Clean up all PG listings owned by this account,
+        // even if an older account has a missing role value.
+        String ownerPGs =
+                "SELECT id FROM pg_listings WHERE owner_id = ?";
+
+        // Delete bookings associated with owned PGs
+        jdbcTemplate.update(
+                "DELETE FROM pg_bookings WHERE pg_id IN (" + ownerPGs + ")",
+                userId
+        );
+
+        // Delete favorites associated with owned PGs
+        jdbcTemplate.update(
+                "DELETE FROM pg_favorites WHERE pg_id IN (" + ownerPGs + ")",
+                userId
+        );
+
+        // Delete reviews associated with owned PGs
+        jdbcTemplate.update(
+                "DELETE FROM pg_reviews WHERE pg_id IN (" + ownerPGs + ")",
+                userId
+        );
+
+        // Delete PG image database records
+        jdbcTemplate.update(
+                "DELETE FROM pg_images WHERE pg_id IN (" + ownerPGs + ")",
+                userId
+        );
+
+        // Delete owned PG listings
+        jdbcTemplate.update(
+                "DELETE FROM pg_listings WHERE owner_id = ?",
+                userId
+        );
+
+        // Finally delete the account
+        userRepository.delete(user);
     }
 }

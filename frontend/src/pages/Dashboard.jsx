@@ -338,6 +338,30 @@ function Dashboard() {
     }
   }
 
+  // Delete Account
+async function handleDeleteAccount() {
+  const confirmed = window.confirm(
+    "Are you sure you want to delete your account? This action cannot be undone."
+  );
+
+  if (!confirmed) return;
+
+  try {
+    await apiRequest("/api/users/delete-account", {
+      method: "DELETE",
+    });
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    alert("Your account has been deleted successfully.");
+
+    window.location.href = "/login";
+  } catch (err) {
+    alert(err.message || "Unable to delete account.");
+  }
+}
+
 
   if (!user) {
     return (
@@ -386,6 +410,22 @@ function Dashboard() {
           )}
         </div>
       </div>
+
+      {/* Delete Account */}
+      <div className="dashboard-profile">
+        <h2>Account Settings</h2>
+        <p>Deleting your account will permanently remove your account and associated data.</p>
+
+        <button
+          type="button"
+          className="delete-button"
+          onClick={handleDeleteAccount}
+        >
+          Delete My Account
+        </button>
+      </div>
+
+      {/* USER DASHBOARD */}
 
       
       {/* USER DASHBOARD */}

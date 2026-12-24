@@ -1,6 +1,9 @@
 
 package com.pgfinder.controller;
 
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -42,13 +45,11 @@ public class UserController {
     @PostMapping("/login")
     public LoginResponse loginUser(@RequestBody LoginRequest request) {
 
-        // Verify user credentials
         User user = userService.loginUser(
                 request.getEmail(),
                 request.getPassword()
         );
 
-        // Generate JWT token after successful login
         String token = jwtService.generateToken(user.getEmail());
 
         return new LoginResponse(
@@ -59,5 +60,16 @@ public class UserController {
                 user.getOwnerStatus(),
                 token
         );
+    }
+
+    // Delete User/Owner Account
+    @DeleteMapping("/delete-account")
+    public ResponseEntity<String> deleteAccount(Authentication authentication) {
+
+        String email = authentication.getName();
+
+        userService.deleteAccount(email);
+
+        return ResponseEntity.ok("Account deleted successfully!");
     }
 }
