@@ -1,4 +1,5 @@
 # PG-Finder
+
 # 🏠 PG Finder – Online PG & Hostel Accommodation Platform
 
 **Find Your Perfect PG Stay – Simple • Secure • Convenient**
@@ -80,6 +81,7 @@ The project demonstrates practical Java Full Stack development using Spring Boot
 - Reviews and Ratings
 - Favorites Management
 - Admin Dashboard
+- Secure Account Deletion for Users and Owners
 - Responsive React UI
 - MySQL Database Integration
 
@@ -87,11 +89,11 @@ The project demonstrates practical Java Full Stack development using Spring Boot
 
 ## 👥 User Roles
 
-| Role | Responsibilities |
-|---|---|
-| USER | Browse PGs, search accommodations, view details, book PGs, submit reviews and manage favorites |
-| OWNER | Manage PG listings, upload images and manage booking requests |
-| ADMIN | Manage users, approve owners, approve PG listings and manage bookings |
+| **Role** | **Responsibilities**                                                                           |
+| -------- | ---------------------------------------------------------------------------------------------- |
+| USER     | Browse PGs, search accommodations, view details, book PGs, submit reviews and manage favorites |
+| OWNER    | Manage PG listings, upload images and manage booking requests                                  |
+| ADMIN    | Manage users, approve owners, approve PG listings and manage bookings                          |
 
 ### 🔐 Owner Approval System
 
@@ -132,6 +134,15 @@ This helps maintain control over property listings on the platform.
 - Submit Reviews and Ratings
 - Add and Remove Favorites
 - View Booking History
+- Delete Own Account (USER and OWNER)
+
+### 🗑️ Account Management
+
+- Users and PG Owners can delete their own accounts.
+- Account deletion is protected through JWT authentication.
+- Admin accounts are protected from self-deletion.
+- Associated bookings, reviews, favorites and PG listings are deleted during account deletion.
+- The user is logged out and redirected to the login page after successful account deletion.
 
 ### 🏠 PG Listing Management
 
@@ -202,7 +213,7 @@ The Admin Dashboard provides centralized management of the platform.
 
 ## 🏠 PG Booking Workflow
 
-```text
+```
 User Registration
        |
        ▼
@@ -225,11 +236,12 @@ Owner Manages Booking
        |
        ▼
 Booking Status Updated
+
 ```
 
 ### Owner Workflow
 
-```text
+```
 Owner Registration
        |
        ▼
@@ -252,6 +264,7 @@ Manage PG Listings
        |
        ▼
 Manage Booking Requests
+
 ```
 
 ---
@@ -260,44 +273,44 @@ Manage Booking Requests
 
 ### 💻 Backend Technologies
 
-| Category | Technology |
-|---|---|
-| Programming Language | Java 21 |
-| Framework | Spring Boot |
-| Security | Spring Security |
-| Authentication | JWT |
-| Authorization | Role-Based Access Control |
-| Database | MySQL |
-| ORM | Spring Data JPA / Hibernate |
-| API Architecture | RESTful APIs |
-| Validation | Jakarta Bean Validation |
-| Password Encryption | BCrypt |
-| Build Tool | Maven |
+| **Category**         | **Technology**              |
+| -------------------- | --------------------------- |
+| Programming Language | Java 21                     |
+| Framework            | Spring Boot                 |
+| Security             | Spring Security             |
+| Authentication       | JWT                         |
+| Authorization        | Role-Based Access Control   |
+| Database             | MySQL                       |
+| ORM                  | Spring Data JPA / Hibernate |
+| API Architecture     | RESTful APIs                |
+| Validation           | Jakarta Bean Validation     |
+| Password Encryption  | BCrypt                      |
+| Build Tool           | Maven                       |
 
 ### 🌱 Spring Boot Dependencies
 
-| Dependency | Purpose |
-|---|---|
-| Spring Boot Starter Data JPA | Database operations |
-| Spring Boot Starter WebMVC | REST API development |
-| Spring Boot Starter Security | Authentication and authorization |
-| Spring Boot Starter Validation | Request validation |
-| MySQL Connector | MySQL database connectivity |
-| Spring Security Crypto | BCrypt password hashing |
-| JJWT | JWT token generation and validation |
+| **Dependency**                 | **Purpose**                         |
+| ------------------------------ | ----------------------------------- |
+| Spring Boot Starter Data JPA   | Database operations                 |
+| Spring Boot Starter WebMVC     | REST API development                |
+| Spring Boot Starter Security   | Authentication and authorization    |
+| Spring Boot Starter Validation | Request validation                  |
+| MySQL Connector                | MySQL database connectivity         |
+| Spring Security Crypto         | BCrypt password hashing             |
+| JJWT                           | JWT token generation and validation |
 
 ### 🎨 Frontend Technologies
 
-| Category | Technology |
-|---|---|
-| Language | JavaScript (ES6+) |
-| Framework | React.js |
-| Build Tool | Vite |
-| Routing | React Router DOM |
-| HTTP Client | Fetch API / project API service |
-| Styling | CSS3 |
-| Layout | Flexbox and CSS Grid |
-| Package Manager | npm |
+| **Category**    | **Technology**                  |
+| --------------- | ------------------------------- |
+| Language        | JavaScript (ES6+)               |
+| Framework       | React.js                        |
+| Build Tool      | Vite                            |
+| Routing         | React Router DOM                |
+| HTTP Client     | Fetch API / project API service |
+| Styling         | CSS3                            |
+| Layout          | Flexbox and CSS Grid            |
+| Package Manager | npm                             |
 
 ### 🧰 Development Tools
 
@@ -322,14 +335,14 @@ The application uses MySQL to store and manage application data.
 
 ### Main Database Entities
 
-| Entity | Purpose |
-|---|---|
-| User | User accounts and roles |
-| PG | PG accommodation details |
-| Booking | Booking information and status |
-| Review | User reviews and ratings |
-| Favorite | User favorite PG records |
-| PG Image | PG property image information |
+| **Entity** | **Purpose**                    |
+| ---------- | ------------------------------ |
+| User       | User accounts and roles        |
+| PG         | PG accommodation details       |
+| Booking    | Booking information and status |
+| Review     | User reviews and ratings       |
+| Favorite   | User favorite PG records       |
+| PG Image   | PG property image information  |
 
 The application uses Spring Data JPA and Hibernate for database interaction.
 
@@ -339,7 +352,7 @@ The application uses Spring Data JPA and Hibernate for database interaction.
 
 PG Finder follows a layered architecture to separate application responsibilities.
 
-```text
+```
              +-----------------------+
              |    React Frontend     |
              +-----------+-----------+
@@ -374,11 +387,12 @@ PG Finder follows a layered architecture to separate application responsibilitie
              +-----------------------+
              |     MySQL Database    |
              +-----------------------+
+
 ```
 
 ### 🔄 Request Flow
 
-```text
+```
 User
  |
  ▼
@@ -407,6 +421,7 @@ API Response
  |
  ▼
 React UI
+
 ```
 
 ---
@@ -417,7 +432,7 @@ The application implements authentication and authorization using Spring Securit
 
 ### Authentication Process
 
-```text
+```
 Login Request
       |
       ▼
@@ -431,11 +446,12 @@ Generate JWT Token
       |
       ▼
 Return Authentication Response
+
 ```
 
 ### Protected API Request
 
-```text
+```
 Client Request
       |
       ▼
@@ -455,6 +471,7 @@ Owner Approval Validation
       |
       ▼
 Access Protected Resource
+
 ```
 
 ### Security Features
@@ -470,21 +487,21 @@ Access Protected Resource
 
 ## 🧩 Design Patterns & Development Practices
 
-| Pattern / Practice | Purpose |
-|---|---|
-| MVC Architecture | Separation of application layers |
-| Layered Architecture | Organized backend development |
-| Repository Pattern | Database abstraction |
-| Dependency Injection | Loose coupling |
-| DTO Pattern | Structured API data transfer |
-| Exception Handling | Centralized error management |
-| REST Architecture | Client-server communication |
+| **Pattern / Practice** | **Purpose**                      |
+| ---------------------- | -------------------------------- |
+| MVC Architecture       | Separation of application layers |
+| Layered Architecture   | Organized backend development    |
+| Repository Pattern     | Database abstraction             |
+| Dependency Injection   | Loose coupling                   |
+| DTO Pattern            | Structured API data transfer     |
+| Exception Handling     | Centralized error management     |
+| REST Architecture      | Client-server communication      |
 
 ---
 
 ## 📂 Project Structure
 
-```text
+```
 PG-Finder/
 │
 ├── backend/
@@ -521,6 +538,7 @@ PG-Finder/
 │
 ├── .gitignore
 └── README.md
+
 ```
 
 ---
@@ -531,25 +549,25 @@ Follow these instructions to run PG Finder locally.
 
 ### 📋 Prerequisites
 
-| Software | Version |
-|---|---|
-| Java | 21+ |
-| Maven | Compatible with Spring Boot |
-| Node.js | 20+ recommended |
-| npm | Compatible version |
-| MySQL | 8.0+ recommended |
-| Git | Latest |
-| VS Code / STS | Recommended |
+| **Software**  | **Version**                 |
+| ------------- | --------------------------- |
+| Java          | 21+                         |
+| Maven         | Compatible with Spring Boot |
+| Node.js       | 20+ recommended             |
+| npm           | Compatible version          |
+| MySQL         | 8.0+ recommended            |
+| Git           | Latest                      |
+| VS Code / STS | Recommended                 |
 
 ### 📥 Clone Repository
 
-```bash
+```
 git clone https://github.com/roshansameer11/PG-Finder.git
 ```
 
 Navigate to the project:
 
-```bash
+```
 cd PG-Finder
 ```
 
@@ -558,7 +576,7 @@ cd PG-Finder
 1. Start MySQL.
 2. Create the database:
 
-```sql
+```
 CREATE DATABASE pgfinder_db;
 ```
 
@@ -572,52 +590,54 @@ Do not commit actual database passwords or JWT secrets to GitHub.
 
 Navigate to the backend:
 
-```bash
+```
 cd backend
 ```
 
 Build the project:
 
-```bash
+```
 mvn clean install
 ```
 
 Run the Spring Boot application:
 
-```bash
+```
 mvn spring-boot:run
 ```
 
 Backend URL:
 
-```text
+```
 http://localhost:8080
+
 ```
 
 ### ⚛ Frontend Setup
 
 Open another terminal and navigate to the frontend:
 
-```bash
+```
 cd PG-Finder/frontend
 ```
 
 Install dependencies:
 
-```bash
+```
 npm install
 ```
 
 Run the React application:
 
-```bash
+```
 npm run dev
 ```
 
 Frontend URL:
 
-```text
+```
 http://localhost:5173
+
 ```
 
 The actual Vite port may differ if the default port is already in use.
@@ -628,18 +648,18 @@ The actual Vite port may differ if the default port is already in use.
 
 The backend exposes RESTful APIs for the following modules:
 
-| Module | Operations |
-|---|---|
-| Authentication | Registration and Login |
-| User Management | User information and role management |
-| Owner Management | Owner approval and management |
-| PG Management | Add, update, delete and retrieve PG listings |
-| PG Search | Search and filter accommodations |
-| PG Images | Upload and delete property images |
-| Booking | Create and manage booking requests |
-| Reviews | Submit and retrieve reviews |
-| Favorites | Add, remove and retrieve favorites |
-| Admin | Platform and listing management |
+| **Module**       | **Operations**                               |
+| ---------------- | -------------------------------------------- |
+| Authentication   | Registration and Login                       |
+| User Management  | User information, role management and account deletion |
+| Owner Management | Owner approval and management                |
+| PG Management    | Add, update, delete and retrieve PG listings |
+| PG Search        | Search and filter accommodations             |
+| PG Images        | Upload and delete property images            |
+| Booking          | Create and manage booking requests           |
+| Reviews          | Submit and retrieve reviews                  |
+| Favorites        | Add, remove and retrieve favorites           |
+| Admin            | Platform and listing management              |
 
 ---
 
@@ -662,7 +682,7 @@ Recommended screenshots:
 
 Example:
 
-```markdown
+```
 ![Home Page](screenshots/home.png)
 
 ![Browse PGs](screenshots/browse-pgs.png)
@@ -699,6 +719,7 @@ The following improvements can be considered in future versions:
 ### Technical Skills
 
 **Backend**
+
 - Java
 - Spring Boot
 - Spring Security
@@ -707,16 +728,19 @@ The following improvements can be considered in future versions:
 - Hibernate / JPA
 
 **Frontend**
+
 - React.js
 - JavaScript
 - HTML5
 - CSS3
 
 **Database**
+
 - MySQL
 - SQL
 
 **Tools**
+
 - Git
 - GitHub
 - Maven
@@ -748,5 +772,3 @@ If you find this project useful:
 - 🍴 Fork the repository
 - 🐞 Report issues
 - 💡 Suggest improvements
-
----
